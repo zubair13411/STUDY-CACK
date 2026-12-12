@@ -16,4 +16,4 @@ Here is what makes your day-to-day study life so much smoother with STUDY CAKE:
 
 STUDY CAKE is here to help you ditch the academic burnout, stay accountable, celebrate your wins, and achieve your educational dreams with absolute confidence!
 
-This is the live link of STUDY CACK : https://studycak.netlify.app/app
+This is the live link of STUDY CACK : https://studycak.netlify.app
