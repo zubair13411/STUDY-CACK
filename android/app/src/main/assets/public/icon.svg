@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="96" fill="#FAF8F1"/>
+  <rect x="24" y="24" width="464" height="464" rx="76" stroke="#D8D0B9" stroke-width="4"/>
+  <!-- Three layered architectural study tiers (Cake / Folio metaphor) -->
+  <rect x="116" y="304" width="280" height="72" rx="12" fill="#24231F"/>
+  <rect x="148" y="220" width="216" height="68" rx="12" fill="#E8D99C" stroke="#24231F" stroke-width="6"/>
+  <rect x="184" y="136" width="144" height="68" rx="12" fill="#F2E8C8" stroke="#24231F" stroke-width="6"/>
+  <!-- Minimalist quiet bookmark / candle line -->
+  <line x1="256" y1="92" x2="256" y2="136" stroke="#24231F" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="256" cy="82" r="10" fill="#E8D99C" stroke="#24231F" stroke-width="5"/>
+</svg>

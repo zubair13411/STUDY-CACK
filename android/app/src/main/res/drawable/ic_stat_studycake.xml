@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Minimalist STUDY CAKE monochrome status bar notification emblem -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M11.3,3.5C11.3,3.11 11.61,2.8 12,2.8C12.39,2.8 12.7,3.11 12.7,3.5C12.7,3.89 12.39,4.2 12,4.2C11.61,4.2 11.3,3.89 11.3,3.5ZM11.5,4.8H12.5V6.5H11.5V4.8ZM8.2,7H15.8C16.46,7 17,7.54 17,8.2V10C17,10.66 16.46,11.2 15.8,11.2H8.2C7.54,11.2 7,10.66 7,10V8.2C7,7.54 7.54,7 8.2,7ZM6.2,12H17.8C18.46,12 19,12.54 19,13.2V15C19,15.66 18.46,16.2 17.8,16.2H6.2C5.54,16.2 5,15.66 5,15V13.2C5,12.54 5.54,12 6.2,12ZM4.2,17H19.8C20.46,17 21,17.54 21,18.2V20C21,20.66 20.46,21.2 19.8,21.2H4.2C3.54,21.2 3,20.66 3,20V18.2C3,17.54 3.54,17 4.2,17Z" />
+</vector>

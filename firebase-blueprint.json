@@ -1,0 +1,333 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private student account profile isolated to the authenticated owner.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "educationalLevel": { "type": "string", "enum": ["school", "college", "university"] },
+        "dailyAvailableMinutes": { "type": "number" },
+        "preferredRestDay": { "type": "string", "enum": ["none", "friday", "saturday", "sunday"] },
+        "isUnder18": { "type": "boolean" },
+        "acceptedTermsAt": { "type": "string", "maxLength": 40 },
+        "version": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["uid", "fullName", "email", "educationalLevel", "dailyAvailableMinutes", "preferredRestDay", "isUnder18", "acceptedTermsAt", "version", "createdAt", "updatedAt"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "Academic subject or course managed by the student.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "code": { "type": "string", "maxLength": 24 },
+        "colorToken": { "type": "string", "enum": ["butter", "charcoal", "sand", "olive", "clay"] },
+        "weeklyTargetMinutes": { "type": "number" },
+        "archived": { "type": "boolean" },
+        "icon": { "type": "string", "maxLength": 16 },
+        "version": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "ownerId", "name", "code", "colorToken", "weeklyTargetMinutes", "archived", "version", "createdAt", "updatedAt"]
+    },
+    "WeekRoutine": {
+      "title": "WeekRoutine",
+      "description": "Student weekly school and home-study timetable.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "days": { "type": "object" },
+        "completedByDate": { "type": "object" },
+        "reflectionsByDate": { "type": "object" },
+        "version": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["uid", "days", "version", "createdAt", "updatedAt"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Academic task, assignment, or scheduled study item.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "kind": { "type": "string", "enum": ["task", "assignment", "reading", "exam_prep"] },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+        "status": { "type": "string", "enum": ["todo", "in_progress", "completed"] },
+        "dueDate": { "type": "string", "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "scheduledDate": { "type": "string", "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "estimatedMinutes": { "type": "number" },
+        "recurrence": { "type": "string", "enum": ["none", "daily", "weekly"] },
+        "version": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "ownerId", "subjectId", "title", "notes", "kind", "priority", "status", "dueDate", "scheduledDate", "estimatedMinutes", "recurrence", "version", "createdAt", "updatedAt"]
+    },
+    "FocusSession": {
+      "title": "FocusSession",
+      "description": "Timestamp-accurate study focus or break session record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "maxLength": 128 },
+        "mode": { "type": "string", "enum": ["pomodoro", "custom", "short_break", "long_break"] },
+        "plannedMinutes": { "type": "number" },
+        "actualMinutes": { "type": "number" },
+        "outcome": { "type": "string", "enum": ["completed", "cancelled"] },
+        "startedAtIso": { "type": "string", "maxLength": 40 },
+        "endedAtIso": { "type": "string", "maxLength": 40 },
+        "dateKey": { "type": "string", "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "version": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "ownerId", "subjectId", "mode", "plannedMinutes", "actualMinutes", "outcome", "startedAtIso", "endedAtIso", "dateKey", "version", "createdAt", "updatedAt"]
+    },
+    "WellbeingCheckin": {
+      "title": "WellbeingCheckin",
+      "description": "Private, optional self-reported daily student wellbeing reflection.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dateKey": { "type": "string", "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "mood": { "type": "string", "enum": ["calm", "steady", "tired", "stretched", "overwhelmed", "unrecorded"] },
+        "energyLevel": { "type": "number" },
+        "stressLevel": { "type": "number" },
+        "sleepQuality": { "type": "number" },
+        "journalNote": { "type": "string", "maxLength": 1500 },
+        "version": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "ownerId", "dateKey", "mood", "energyLevel", "stressLevel", "sleepQuality", "journalNote", "version", "createdAt", "updatedAt"]
+    },
+    "Habit": {
+      "title": "Habit",
+      "description": "Gentle, non-punitive personal study or rest habit.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": { "type": "string", "enum": ["study", "rest", "health", "reading"] },
+        "targetDaysPerWeek": { "type": "number" },
+        "active": { "type": "boolean" },
+        "version": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "ownerId", "title", "category", "targetDaysPerWeek", "active", "version", "createdAt", "updatedAt"]
+    },
+    "HabitLog": {
+      "title": "HabitLog",
+      "description": "Daily completion entry for a habit.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "habitId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dateKey": { "type": "string", "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "completed": { "type": "boolean" },
+        "version": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "ownerId", "habitId", "dateKey", "completed", "version", "createdAt", "updatedAt"]
+    },
+    "Exam": {
+      "title": "Exam",
+      "description": "Upcoming exam or assessment countdown record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "examDate": { "type": "string", "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "targetReadinessNote": { "type": "string", "maxLength": 400 },
+        "version": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "ownerId", "subjectId", "title", "examDate", "targetReadinessNote", "version", "createdAt", "updatedAt"]
+    },
+    "RevisionPlan": {
+      "title": "RevisionPlan",
+      "description": "Configurable spaced-repetition topic plan.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "maxLength": 128 },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "intervalsDays": { "type": "array" },
+        "currentStepIndex": { "type": "number" },
+        "nextReviewDate": { "type": "string", "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "lastReviewedDate": { "type": "string", "maxLength": 10 },
+        "completedReviewsCount": { "type": "number" },
+        "version": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "ownerId", "subjectId", "topic", "intervalsDays", "currentStepIndex", "nextReviewDate", "lastReviewedDate", "completedReviewsCount", "version", "createdAt", "updatedAt"]
+    },
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "Language, theme, accessibility, and privacy settings.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "language": { "type": "string", "enum": ["en", "bn"] },
+        "theme": { "type": "string", "enum": ["light", "dark"] },
+        "reducedMotion": { "type": "boolean" },
+        "wellbeingTrackingEnabled": { "type": "boolean" },
+        "defaultFocusMinutes": { "type": "number" },
+        "defaultBreakMinutes": { "type": "number" },
+        "version": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["uid", "language", "theme", "reducedMotion", "wellbeingTrackingEnabled", "defaultFocusMinutes", "defaultBreakMinutes", "version", "createdAt", "updatedAt"]
+    },
+    "NotificationSettings": {
+      "title": "NotificationSettings",
+      "description": "User-configurable reminders and quiet hours.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "deadlineReminders": { "type": "boolean" },
+        "focusReminders": { "type": "boolean" },
+        "breakReminders": { "type": "boolean" },
+        "revisionReminders": { "type": "boolean" },
+        "quietHoursEnabled": { "type": "boolean" },
+        "quietStart": { "type": "string", "maxLength": 5, "pattern": "^\\d{2}:\\d{2}$" },
+        "quietEnd": { "type": "string", "maxLength": 5, "pattern": "^\\d{2}:\\d{2}$" },
+        "preferredReminderTime": { "type": "string", "maxLength": 5, "pattern": "^\\d{2}:\\d{2}$" },
+        "notificationLanguage": { "type": "string", "enum": ["en", "bn"] },
+        "timezone": { "type": "string", "maxLength": 64 },
+        "version": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["uid", "deadlineReminders", "focusReminders", "breakReminders", "revisionReminders", "quietHoursEnabled", "quietStart", "quietEnd", "version", "createdAt", "updatedAt"]
+    },
+    "NotificationDevice": {
+      "title": "NotificationDevice",
+      "description": "FCM push registration and local notification capability metadata for a student device.",
+      "type": "object",
+      "properties": {
+        "deviceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "platform": { "type": "string", "enum": ["web", "android"] },
+        "token": { "type": "string", "maxLength": 512 },
+        "active": { "type": "boolean" },
+        "permissionState": { "type": "string", "enum": ["granted", "denied", "default", "prompt"] },
+        "timezone": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "locale": { "type": "string", "enum": ["en", "bn"] },
+        "appVersion": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "version": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["deviceId", "ownerId", "platform", "token", "active", "permissionState", "timezone", "locale", "appVersion", "version", "createdAt", "updatedAt"]
+    },
+    "NotificationJob": {
+      "title": "NotificationJob",
+      "description": "Server-managed background notification dispatch job created and updated strictly by Cloud Functions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "enum": ["deadline", "focus", "break", "revision", "routine", "test"] },
+        "targetCollection": { "type": "string", "maxLength": 40 },
+        "targetDocId": { "type": "string", "maxLength": 128 },
+        "dedupKey": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "scheduledForIso": { "type": "string", "maxLength": 40 },
+        "timezone": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["pending", "processing", "sent", "cancelled", "failed", "deferred_quiet_hours"] },
+        "attempts": { "type": "number" },
+        "title": { "type": "string", "maxLength": 140 },
+        "body": { "type": "string", "maxLength": 320 },
+        "route": { "type": "string", "maxLength": 80 },
+        "lastError": { "type": "string", "maxLength": 300 },
+        "version": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "ownerId", "category", "targetCollection", "targetDocId", "dedupKey", "scheduledForIso", "timezone", "status", "attempts", "title", "body", "route", "version", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only student account profile."
+    },
+    "/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/Subject" },
+      "description": "Student subjects scoped by ownerId."
+    },
+    "/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/Task" },
+      "description": "Academic tasks and assignments scoped by ownerId."
+    },
+    "/focusSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/FocusSession" },
+      "description": "Completed or cancelled focus session logs scoped by ownerId."
+    },
+    "/wellbeingCheckins/{checkinId}": {
+      "schema": { "$ref": "#/entities/WellbeingCheckin" },
+      "description": "Private, optional wellbeing check-in entries scoped by ownerId."
+    },
+    "/habits/{habitId}": {
+      "schema": { "$ref": "#/entities/Habit" },
+      "description": "Student habits scoped by ownerId."
+    },
+    "/habitLogs/{logId}": {
+      "schema": { "$ref": "#/entities/HabitLog" },
+      "description": "Daily habit completion records scoped by ownerId and habitId."
+    },
+    "/exams/{examId}": {
+      "schema": { "$ref": "#/entities/Exam" },
+      "description": "Upcoming exam records scoped by ownerId."
+    },
+    "/revisionPlans/{planId}": {
+      "schema": { "$ref": "#/entities/RevisionPlan" },
+      "description": "Spaced revision topic plans scoped by ownerId."
+    },
+    "/preferences/{userId}": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "Owner-only language, theme, and privacy preferences."
+    },
+    "/notificationSettings/{userId}": {
+      "schema": { "$ref": "#/entities/NotificationSettings" },
+      "description": "Owner-only reminder preferences and quiet hours."
+    },
+    "/notificationDevices/{deviceId}": {
+      "schema": { "$ref": "#/entities/NotificationDevice" },
+      "description": "Owner-only device notification registration tokens and capabilities."
+    },
+    "/weekRoutines/{userId}": {
+      "schema": { "$ref": "#/entities/WeekRoutine" },
+      "description": "Owner-only weekly timetable schedule."
+    },
+    "/notificationJobs/{jobId}": {
+      "schema": { "$ref": "#/entities/NotificationJob" },
+      "description": "Server-write-only scheduled notification dispatch queue."
+    }
+  }
+}

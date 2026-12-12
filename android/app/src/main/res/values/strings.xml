@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">STUDY CAKE</string>
+    <string name="title_activity_main">STUDY CAKE</string>
+    <string name="package_name">app.studycake.ecosystem</string>
+    <string name="custom_url_scheme">app.studycake.ecosystem</string>
+</resources>
