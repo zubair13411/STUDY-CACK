@@ -84,6 +84,10 @@ export const BN_TRANSLATIONS: TranslationCatalog = {
     minuteUnitShort: 'মি.',
     hourUnitShort: 'ঘ.',
     daysUnitShort: 'দিন',
+    liveWebsite: 'অফিসিয়াল লাইভ ওয়েবসাইট',
+    copyLiveUrl: 'লিংক কপি করুন',
+    liveUrlCopied: 'লিংক ক্লিপবোর্ডে কপি হয়েছে!',
+    shareStudyCake: 'STUDY CAKE শেয়ার করুন',
   },
   enums: {
     educationalLevel: {
@@ -515,6 +519,10 @@ export const BN_TRANSLATIONS: TranslationCatalog = {
     otherDesc:
       'IndexedDB অফলাইন ক্যাশিং এবং ক্লাউড ফায়ারস্টোর সিঙ্কসহ আপনার ব্রাউজারেই সম্পূর্ণ STUDY CAKE সাথে সাথে ব্যবহার করা যাবে।',
     installAppBtn: 'অ্যাপ ইনস্টল করুন',
+    officialWebHeading: 'অফিসিয়াল লাইভ ওয়েব অ্যাপ',
+    officialWebDesc:
+      'কোনো কিছু ইনস্টল না করেই PC, ল্যাপটপ, আইফোন, আইপ্যাড বা অ্যান্ড্রয়েড ফোনে যেকোনো ব্রাউজারে সরাসরি STUDY CAKE চালান।',
+    visitLiveSiteBtn: 'লাইভ ওয়েবসাইটে যান',
   },
   info: {
     legalSubtitle: 'STUDY CAKE আইনি তথ্য',
@@ -1062,6 +1070,8 @@ export const BN_TRANSLATIONS: TranslationCatalog = {
     sendSuggestionBtn: 'ইমেইলের মাধ্যমে পাঠান',
     suggestionPlaceholder: 'আপনার মতামত, ফিচারের পরামর্শ বা প্রশ্ন এখানে লিখুন...',
     suggestionSentToast: 'আপনার বার্তা সহ ইমেইল অ্যাপ ওপেন হয়েছে। STUDY CAKE উন্নত করতে সাহায্য করার জন্য ধন্যবাদ!',
+    liveWebsiteHeading: 'STUDY CAKE লাইভ ওয়েবসাইট',
+    liveWebsiteDesc: 'অফিসিয়াল লাইভ ওয়েব অ্যাপ্লিকেশন ব্যবহার বা শেয়ার করুন:',
   },
   routine: {
     eyebrow: 'সাপ্তাহিক রুটিন ও সময়সূচি',

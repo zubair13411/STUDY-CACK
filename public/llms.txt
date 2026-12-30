@@ -1,0 +1,14 @@
+# STUDY CAKE Ecosystem
+> Official live website: https://studycak.netlify.app
+
+STUDY CAKE is a student wellbeing and academic productivity ecosystem designed to help students organize weekly routines, study sessions, exams, revision intervals, habits, and mental wellbeing without academic burnout.
+
+## Core Features
+- **Academic Planner**: Track tasks, assignments, readings, and exam countdowns.
+- **Week Study Routine**: Custom weekly schedule for school/college hours and home study sessions with second-by-second countdown alarms and routine completion tracking.
+- **Focus Lab**: Pomodoro and custom focus timers with ambient sounds and break reminders.
+- **Wellbeing & Stress Studio**: Optional mental health check-ins, mood tracking, and guided stress-relief breathing exercises.
+- **Workload Balancer**: Analyze daily study capacity and prevent burnout.
+- **Habit Studio & Revision Lab**: Spaced repetition revision queues (1-3-7-14-30 day intervals) and habit streaks.
+- **Multi-Device & Offline Support**: Offline-first IndexedDB storage coupled with instant secure cloud synchronization across PC, laptop, tablet, and mobile devices.
+- **Bilingual**: Full support in English and Bangla.

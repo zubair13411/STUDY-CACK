@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
-import { t } from '../../../core/src';
+import { STUDY_CAKE_LIVE_URL, t } from '../../../core/src';
 import { FeedbackBanner, StudyCakeWordmark } from '../../../design-system/src';
 import { useStudyCakeStore } from '../../../../apps/web/src/store/useStudyCakeStore';
 
@@ -180,6 +180,18 @@ export const ContactPage: React.FC = () => {
           {copy.info.contact.sendBtn}
         </button>
       </form>
+
+      <div className="pt-4 border-t border-[#D8D0B9] dark:border-[#3F3C34] text-xs text-[#5C584D] dark:text-[#C8C0AA] flex flex-wrap items-center gap-2">
+        <span>{copy.common.liveWebsite}:</span>
+        <a
+          href={STUDY_CAKE_LIVE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-[#24231F] dark:text-[#FAF8F1] underline underline-offset-4"
+        >
+          {STUDY_CAKE_LIVE_URL}
+        </a>
+      </div>
     </Shell>
   );
 };

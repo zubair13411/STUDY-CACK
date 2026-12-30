@@ -84,6 +84,10 @@ export const EN_TRANSLATIONS: TranslationCatalog = {
     minuteUnitShort: 'm',
     hourUnitShort: 'h',
     daysUnitShort: 'd',
+    liveWebsite: 'Official Live Website',
+    copyLiveUrl: 'Copy Link',
+    liveUrlCopied: 'Link copied to clipboard!',
+    shareStudyCake: 'Share STUDY CAKE',
   },
   enums: {
     educationalLevel: {
@@ -515,6 +519,10 @@ export const EN_TRANSLATIONS: TranslationCatalog = {
     otherDesc:
       'Your browser can run the complete STUDY CAKE ecosystem immediately with IndexedDB offline caching and Cloud Firestore sync.',
     installAppBtn: 'Install App',
+    officialWebHeading: 'Official Live Web App',
+    officialWebDesc:
+      'Access STUDY CAKE directly in any browser on PC, laptop, iPhone, iPad, or Android phone without installing anything.',
+    visitLiveSiteBtn: 'Visit Live Website',
   },
   info: {
     legalSubtitle: 'STUDY CAKE Legal',
@@ -1062,6 +1070,8 @@ export const EN_TRANSLATIONS: TranslationCatalog = {
     sendSuggestionBtn: 'Send via Email',
     suggestionPlaceholder: 'Type your feedback, feature suggestion, or support question here...',
     suggestionSentToast: 'Email client opened with your message. Thank you for helping improve STUDY CAKE!',
+    liveWebsiteHeading: 'STUDY CAKE Live Website',
+    liveWebsiteDesc: 'Access or share the official live web application anytime:',
   },
   routine: {
     eyebrow: 'Weekly Timetable & Schedule',

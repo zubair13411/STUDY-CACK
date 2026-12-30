@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { deleteUser } from 'firebase/auth';
-import { Download, HelpCircle, Mail, MessageCircle, Send, Trash2 } from 'lucide-react';
+import { Check, Copy, Download, ExternalLink, Globe, HelpCircle, Mail, MessageCircle, Send, Trash2 } from 'lucide-react';
 import {
   localizeValidationMessage,
+  STUDY_CAKE_LIVE_URL,
   t,
   userProfileSchema,
   type AppLanguage,
@@ -50,7 +51,20 @@ export const SettingsPrivacyView: React.FC = () => {
   const [deleting, setDeleting] = useState(false);
   const [saving, setSaving] = useState(false);
   const [suggestionText, setSuggestionText] = useState('');
+  const [copiedLiveUrl, setCopiedLiveUrl] = useState(false);
   const [feedback, setFeedback] = useState<{ tone: 'success' | 'error'; message: string } | null>(null);
+
+  const handleCopyLiveWebsite = async () => {
+    try {
+      if (typeof navigator !== 'undefined' && navigator.clipboard) {
+        await navigator.clipboard.writeText(STUDY_CAKE_LIVE_URL);
+      }
+      setCopiedLiveUrl(true);
+      setTimeout(() => setCopiedLiveUrl(false), 2500);
+    } catch {
+      // Fallback
+    }
+  };
 
   const handleSendSuggestion = (e?: React.FormEvent | React.MouseEvent) => {
     if (e) e.preventDefault();
@@ -415,6 +429,40 @@ export const SettingsPrivacyView: React.FC = () => {
                 </div>
               </div>
             )}
+          </EditorialCard>
+
+          <EditorialCard className="space-y-4">
+            <div className="flex items-center gap-2">
+              <Globe className="w-5 h-5 text-[#34322D] dark:text-[#E8D99C]" />
+              <h2 className="font-editorial text-xl">{copy.settings.liveWebsiteHeading}</h2>
+            </div>
+            <p className="text-xs text-[#5C584D] dark:text-[#C8C0AA]">
+              {copy.settings.liveWebsiteDesc}
+            </p>
+            <div className="p-3 rounded-lg bg-[#FAF8F1] dark:bg-[#1B1A17] border border-[#D8D0B9] dark:border-[#3F3C34] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <code className="text-xs font-mono text-[#24231F] dark:text-[#FAF8F1] select-all">
+                {STUDY_CAKE_LIVE_URL}
+              </code>
+              <div className="flex items-center gap-2 shrink-0">
+                <a
+                  href={STUDY_CAKE_LIVE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#24231F] text-[#FAF8F1] dark:bg-[#E8D99C] dark:text-[#24231F] hover:opacity-90"
+                >
+                  <span>{copy.getApp.visitLiveSiteBtn}</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyLiveWebsite}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-[#D8D0B9] dark:border-[#3F3C34] hover:bg-[#F2E8C8]/60 dark:hover:bg-[#2E2C26]"
+                >
+                  {copiedLiveUrl ? <Check className="w-3.5 h-3.5 text-green-600" /> : <Copy className="w-3.5 h-3.5" />}
+                  <span>{copiedLiveUrl ? copy.common.liveUrlCopied : copy.common.copyLiveUrl}</span>
+                </button>
+              </div>
+            </div>
           </EditorialCard>
 
           <EditorialCard className="space-y-4">

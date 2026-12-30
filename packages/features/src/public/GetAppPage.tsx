@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, Download, ExternalLink, Globe, Laptop, Smartphone, Tablet } from 'lucide-react';
-import { t } from '../../../core/src';
+import { ArrowLeft, Check, CheckCircle2, Copy, Download, ExternalLink, Globe, Laptop, Smartphone, Tablet } from 'lucide-react';
+import { t, STUDY_CAKE_LIVE_URL } from '../../../core/src';
 import { StudyCakeWordmark } from '../../../design-system/src';
 import { usePWAInstall, type DetectedPlatform } from '../../../../apps/web/src/hooks/usePWAInstall';
 import { useStudyCakeStore } from '../../../../apps/web/src/store/useStudyCakeStore';
@@ -36,6 +36,7 @@ export const GetAppPage: React.FC = () => {
   const { isInstallable, isInstalled, platform, install } = usePWAInstall();
   const [selectedPlatform, setSelectedPlatform] = useState<DetectedPlatform>(platform);
   const [installFeedback, setInstallFeedback] = useState<string | null>(null);
+  const [copiedUrl, setCopiedUrl] = useState(false);
 
   const verifiedApkUrl = getVerifiedAndroidApkUrl();
 
@@ -43,6 +44,18 @@ export const GetAppPage: React.FC = () => {
     const accepted = await install();
     if (accepted) {
       setInstallFeedback(copy.getApp.installedFeedback);
+    }
+  };
+
+  const handleCopyLiveUrl = async () => {
+    try {
+      if (typeof navigator !== 'undefined' && navigator.clipboard) {
+        await navigator.clipboard.writeText(STUDY_CAKE_LIVE_URL);
+      }
+      setCopiedUrl(true);
+      setTimeout(() => setCopiedUrl(false), 2500);
+    } catch {
+      // Fallback
     }
   };
 
@@ -82,6 +95,48 @@ export const GetAppPage: React.FC = () => {
           <p className="mt-4 text-base text-[#34322D] dark:text-[#C8C0AA] max-w-2xl leading-relaxed">
             {copy.getApp.subtitle}
           </p>
+        </div>
+
+        {/* Official Live Web App Banner */}
+        <div className="border border-[#D8D0B9] dark:border-[#3F3C34] bg-white dark:bg-[#24231F] rounded-xl p-6 sm:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 shadow-sm">
+          <div className="space-y-1.5 max-w-xl">
+            <div className="flex items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#E8D99C]/60 text-[#24231F] dark:bg-[#E8D99C]/20 dark:text-[#E8D99C]">
+                <Globe className="w-3 h-3" />
+                {copy.common.liveWebsite}
+              </span>
+            </div>
+            <h2 className="font-editorial text-xl sm:text-2xl text-[#24231F] dark:text-[#FAF8F1]">
+              {copy.getApp.officialWebHeading}
+            </h2>
+            <p className="text-xs sm:text-sm text-[#5C584D] dark:text-[#C8C0AA] leading-relaxed">
+              {copy.getApp.officialWebDesc}
+            </p>
+            <div className="pt-1">
+              <code className="text-xs font-mono px-2.5 py-1 rounded-md bg-[#FAF8F1] dark:bg-[#1B1A17] border border-[#D8D0B9] dark:border-[#3F3C34] text-[#24231F] dark:text-[#FAF8F1]">
+                {STUDY_CAKE_LIVE_URL}
+              </code>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0 w-full sm:w-auto">
+            <a
+              href={STUDY_CAKE_LIVE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold rounded-lg bg-[#24231F] text-[#FAF8F1] dark:bg-[#E8D99C] dark:text-[#24231F] hover:opacity-90 transition-opacity"
+            >
+              <span>{copy.getApp.visitLiveSiteBtn}</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+            <button
+              type="button"
+              onClick={handleCopyLiveUrl}
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs sm:text-sm font-medium rounded-lg border border-[#D8D0B9] dark:border-[#3F3C34] hover:bg-[#F2E8C8]/60 dark:hover:bg-[#2E2C26] transition-colors"
+            >
+              {copiedUrl ? <Check className="w-3.5 h-3.5 text-green-600" /> : <Copy className="w-3.5 h-3.5" />}
+              <span>{copiedUrl ? copy.common.liveUrlCopied : copy.common.copyLiveUrl}</span>
+            </button>
+          </div>
         </div>
 
         {/* Platform Switcher */}

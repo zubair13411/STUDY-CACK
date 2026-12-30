@@ -6,6 +6,8 @@ import {
   Calendar,
   ChevronDown,
   Clock,
+  ExternalLink,
+  Globe,
   HeartHandshake,
   Layers,
   Menu,
@@ -14,7 +16,7 @@ import {
   Smartphone,
   X,
 } from 'lucide-react';
-import { formatMinutes, formatNumber, t } from '../../../core/src';
+import { formatMinutes, formatNumber, t, STUDY_CAKE_LIVE_URL } from '../../../core/src';
 import { EditorialDivider, EditorialReveal, StudyCakeWordmark } from '../../../design-system/src';
 import { useStudyCakeStore } from '../../../../apps/web/src/store/useStudyCakeStore';
 
@@ -582,10 +584,31 @@ export const HomePage: React.FC = () => {
               <p className="mt-3 text-sm text-[#C8C0AA] max-w-sm leading-relaxed">
                 {copy.tagline} {copy.home.footerDesc}
               </p>
+              <div className="mt-4">
+                <a
+                  href={STUDY_CAKE_LIVE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#FAF8F1]/10 text-[#FAF8F1] hover:bg-[#FAF8F1]/20 transition-colors"
+                >
+                  <Globe className="w-3.5 h-3.5 text-[#E8D99C]" />
+                  <span>studycak.netlify.app</span>
+                  <ExternalLink className="w-3 h-3 text-[#C8C0AA]" />
+                </a>
+              </div>
             </div>
             <div className="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8 text-sm">
               <div className="space-y-2.5">
                 <p className="text-xs font-medium text-[#E8D99C]">{copy.home.footerColProduct}</p>
+                <a
+                  href={STUDY_CAKE_LIVE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[#E8D99C] hover:underline"
+                >
+                  <Globe className="w-3.5 h-3.5" />
+                  <span>{copy.common.liveWebsite}</span>
+                </a>
                 <Link to="/auth?mode=signup" className="block text-[#C8C0AA] hover:text-white">
                   {copy.home.footerLinkCreateAccount}
                 </Link>

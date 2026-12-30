@@ -6,7 +6,7 @@ import {defineConfig} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
 
 const pwaManifest = {
-  id: '/',
+  id: 'https://studycak.netlify.app/',
   name: 'STUDY CAKE',
   short_name: 'STUDY CAKE',
   description: 'A calmer way to study, plan and grow. Student wellbeing and academic productivity ecosystem.',

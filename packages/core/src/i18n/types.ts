@@ -108,6 +108,10 @@ export interface TranslationCatalog {
     minuteUnitShort: string;
     hourUnitShort: string;
     daysUnitShort: string;
+    liveWebsite: string;
+    copyLiveUrl: string;
+    liveUrlCopied: string;
+    shareStudyCake: string;
   };
   enums: {
     educationalLevel: {
@@ -418,6 +422,9 @@ export interface TranslationCatalog {
     otherHeading: string;
     otherDesc: string;
     installAppBtn: string;
+    officialWebHeading: string;
+    officialWebDesc: string;
+    visitLiveSiteBtn: string;
   };
   info: {
     legalSubtitle: string;
@@ -871,6 +878,8 @@ export interface TranslationCatalog {
     sendSuggestionBtn: string;
     suggestionPlaceholder: string;
     suggestionSentToast: string;
+    liveWebsiteHeading: string;
+    liveWebsiteDesc: string;
   };
   routine: {
     eyebrow: string;

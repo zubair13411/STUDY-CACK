@@ -349,7 +349,15 @@ export const AppLayout: React.FC = () => {
                   );
                 })}
               </nav>
-              <div className="p-4 border-t border-[#D8D0B9] dark:border-[#3F3C34]">
+              <div className="p-4 border-t border-[#D8D0B9] dark:border-[#3F3C34] space-y-2">
+                <Link
+                  to="/get-app"
+                  onClick={() => setDrawerOpen(false)}
+                  className="flex items-center gap-2.5 px-3.5 py-2.5 text-sm font-medium rounded-lg border border-[#D8D0B9] dark:border-[#3F3C34] hover:bg-[#E8D99C]/50 dark:hover:bg-[#2E2C26]"
+                >
+                  <Smartphone className="w-4 h-4" />
+                  <span>{copy.appNav.getApp}</span>
+                </Link>
                 <button
                   type="button"
                   onClick={handleLogout}

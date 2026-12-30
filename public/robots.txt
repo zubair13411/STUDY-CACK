@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://studycak.netlify.app/sitemap.xml
